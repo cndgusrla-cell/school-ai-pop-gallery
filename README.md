@@ -1,42 +1,36 @@
 # 우리 학교 ai 쇼룸 pop존
 
-검정 배경의 모바일 사진 갤러리. 사진 30장, 원본 보기·다운로드, 마우스 휠·핀치 확대, 드래그 이동, 좌우 넘기기, 전체 화면을 지원합니다. 외부 라이브러리나 서버가 필요 없습니다.
+사이트: https://cndgusrla-cell.github.io/school-ai-pop-gallery/
 
-## GitHub Pages 배포
+검정 배경의 모바일 사진 갤러리. 원본 사진 30장, 원본 다운로드, 휠·핀치 확대, 드래그 이동, 좌우 넘기기, 전체 화면을 지원합니다.
 
-1. GitHub에서 새 저장소(예: `school-ai-pop-gallery`)를 만듭니다.
-2. 이 폴더의 전체 내용을 저장소의 `main` 브랜치에 올립니다. `dist` 폴더와 `.github/workflows/pages.yml`을 포함해야 합니다.
-3. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택합니다.
-4. **Actions → Deploy gallery to GitHub Pages → Run workflow**를 누릅니다. 이후 `main` 브랜치에 올리는 변경은 자동 배포됩니다.
-5. 작업이 완료되면 **Settings → Pages**에 표시되는 주소를 엽니다.
+## 원본 사진 보관과 배포
 
-Git을 사용하는 경우, 이 폴더에서 다음을 실행하세요. `YOUR_USERNAME`은 본인의 GitHub 아이디로 바꿉니다.
+원본 사진은 `photos-v1` GitHub Release의 `photos.zip`에 보관합니다. GitHub 웹 파일 업로드 제한을 피하면서 원본 바이트를 그대로 유지합니다. `dist/thumbs`에는 빠른 목록 표시를 위한 WebP 미리보기 30장이 있습니다.
 
-```powershell
-git init -b main
-git add .
-git commit -m "Create school AI pop gallery"
-git remote add origin https://github.com/YOUR_USERNAME/school-ai-pop-gallery.git
-git push -u origin main
-```
+GitHub Actions는 배포할 때 Release ZIP을 다운로드하고 `scripts/prepare-photos.py`로 ZIP과 JPG 30장의 SHA-256을 검증한 뒤 `dist/originals`에 복원합니다. 완성된 `dist` 전체를 GitHub Pages에 배포합니다. 사이트의 사진 보기와 다운로드는 모두 복원한 원본 JPG를 사용합니다.
 
-## PC에서 바로 보기
+- 원본: https://github.com/cndgusrla-cell/school-ai-pop-gallery/releases/tag/photos-v1
+- 배포: `.github/workflows/pages.yml`
+- 사진 목록·원본 크기·해시: `dist/photos.js`
+- `main`에 변경을 올리면 자동 배포됩니다. Actions에서 수동 실행도 가능합니다.
+- Settings → Pages의 Source는 GitHub Actions로 설정되어 있습니다.
 
-`dist/index.html`을 더블 클릭하면 로컬에서도 동작합니다. 웹사이트와 동일하게 테스트하려면 Python이 설치된 PC에서 아래 명령을 실행하고 `http://localhost:4173`에 접속합니다.
+## PC에서 실행
+
+저장소를 내려받은 뒤 Release의 `photos.zip`을 같은 폴더에 다운로드합니다.
 
 ```powershell
+python scripts/prepare-photos.py photos.zip
 python -m http.server 4173 --directory dist
 ```
 
-## 사진과 원본 보존
+http://localhost:4173 에서 볼 수 있습니다. 의존성 설치나 빌드는 필요 없습니다.
 
-- `dist/originals`: ZIP 속 원본 JPG 30장. 재압축·리사이즈 없이 그대로 포함합니다.
-- `dist/thumbs`: 목록에만 사용하는 작은 WebP 미리보기입니다.
-- `dist/photos.js`: 사진 목록, 원본 크기, 파일 용량, SHA-256 해시입니다.
-- 사진을 열면 원본 JPG를 불러옵니다. 다운로드도 같은 원본 파일을 받습니다.
-- 갤러리의 정사각형 미리보기는 일부 잘려 보이지만, 사진을 누르면 전체 화면 비율로 표시합니다.
-- 뷰어의 100%는 화면에 맞춘 크기이며, ‘원본 크기’는 사진 1픽셀을 화면의 CSS 1픽셀 크기로 표시합니다. 확대는 최대 12배입니다.
-- PC: 휠/더블클릭 확대, 드래그 이동, 방향키 이전·다음, Escape 닫기.
-- 모바일: 핀치/두 번 탭 확대, 드래그 이동, 기본 배율에서 좌우 스와이프.
+## 조작
 
-배포 전 별도의 빌드나 패키지 설치는 필요 없습니다. 모든 경로는 상대 경로이므로 GitHub Pages 프로젝트 주소에서도 동작합니다.
+- PC: 사진 클릭, 휠·더블클릭 확대, 드래그 이동, 방향키 이전·다음, Escape 닫기.
+- 모바일: 핀치·두 번 탭 확대, 드래그 이동, 기본 배율에서 좌우 스와이프.
+- 원본 다운로드: 사진을 연 뒤 ‘원본 다운로드’.
+- 뷰어의 100%는 화면에 맞춘 크기이며, ‘원본 크기’는 원본 1픽셀을 화면의 CSS 1픽셀로 표시합니다. 최대 12배 확대를 지원합니다.
+- 목록은 정사각형으로 일부 잘려 보이며, 사진을 열면 전체 비율로 표시됩니다.
