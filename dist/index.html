@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080808">
+<title>우리 학교 ai 쇼룸 pop존</title><meta name="description" content="우리 학교 AI 쇼룸 POP존. 사진 30장을 고화질로 감상하고 원본 그대로 다운로드하세요.">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="photos.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="./" class="brand" aria-label="우리 학교 ai 쇼룸 pop존 홈">우리 학교 <span>ai 쇼룸</span></a><span class="edition">THE SCHOOL GALLERY</span><a class="jump" href="#gallery">사진 보기 <span class="small-star" aria-hidden="true">✳</span></a></header>
+<main>
+<section class="intro" aria-label="우리 학교 ai 쇼룸 pop존"><div class="eyebrow">우리 학교의 상상, 한 장의 새로운 장면.</div><h1><span>POP</span><span class="outline">ZONE<span class="asterisk" aria-hidden="true">✳</span></span></h1><div class="intro-bottom"><p>상상은 자유롭게.<br>사진은 원본 그대로.</p><p class="intro-help">마음에 드는 장면을 눌러 크게 감상하세요.<br>확대부터 원본 다운로드까지, 자유롭게.</p></div></section>
+<section id="gallery" class="collection" aria-label="사진 갤러리"><div class="collection-bar"><h2>모든 사진 <span id="count">30</span></h2><div class="density" role="group" aria-label="사진 크기"><button type="button" data-density="roomy" aria-pressed="false">크게</button><button type="button" data-density="compact" class="active" aria-pressed="true">한눈에</button></div></div><div class="grid" id="grid"></div></section>
+</main><footer><span>우리 학교 ai 쇼룸 pop존</span><span>IMAGINE. VIEW. KEEP.</span><a href="#">맨 위로</a></footer>
+<dialog id="viewer" aria-labelledby="photo-title"><div class="viewer-shell"><div class="viewer-top"><div class="photo-heading"><strong id="photo-title"></strong><span id="photo-info"></span></div><div class="viewer-actions"><a id="download" class="download" download>원본 다운로드 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg></a><button id="close" class="icon-button" aria-label="사진 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div id="stage" class="stage" aria-label="사진 확대 영역"><img id="full-image" alt="" draggable="false"><span id="loading" class="loading" role="status">원본 불러오는 중…</span><div id="load-error" class="load-error" hidden>사진을 불러오지 못했습니다.<button id="retry">다시 불러오기</button></div></div><div class="viewer-bottom"><div class="navigation"><button id="prev" aria-label="이전 사진">이전</button><span id="position"></span><button id="next" aria-label="다음 사진">다음</button></div><div class="zoom-tools"><button id="zoom-out" aria-label="사진 축소">−</button><button id="reset" aria-label="화면에 맞추기">100%</button><button id="zoom-in" aria-label="사진 확대">+</button><button id="actual">원본 크기</button><button id="fullscreen">전체 화면</button></div><p class="gesture-hint">두 번 눌러 확대 · 두 손가락으로 확대 · 드래그로 이동</p></div><div id="filmstrip" class="filmstrip" aria-label="사진 선택"></div></div></dialog>
+<div id="announcement" class="sr-only" aria-live="polite"></div>
+</body></html>
