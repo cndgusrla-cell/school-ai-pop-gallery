@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
   pages: write
@@ -18,6 +20,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Download original photo archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download photos-v1 --repo "$GITHUB_REPOSITORY" --pattern photos.zip --dir "$RUNNER_TEMP/gallery-originals"
+      - name: Verify and restore original photos
+        run: python scripts/prepare-photos.py "$RUNNER_TEMP/gallery-originals/photos.zip"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
